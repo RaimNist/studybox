@@ -8,6 +8,9 @@
     if (/[^A-Za-z0-9]/.test(value)) return 'Используйте латинские буквы и цифры; первый символ — буква.';
     return '';
   }
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports.validateLogin = validateLogin;
+  }
 
   function validateAge(value) {
     if (!value.trim()) return 'Введите Age.';
@@ -15,6 +18,9 @@
     const age = Number(value);
     if (age < 14 || age >= 100) return 'Age должен быть от 14 до 100 включительно.';
     return '';
+  }
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports.validateAge = validateAge;
   }
 
   function validateEmail(value) {
@@ -27,6 +33,9 @@
     }
     return '';
   }
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports.validateEmail = validateEmail;
+  }
 
   function validatePassword(value) {
     if (!value) return 'Введите Password.';
@@ -36,9 +45,15 @@
     if (!/[0-9]/.test(value)) return 'Добавьте цифру.';
     return '';
   }
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports.validatePassword = validatePassword;
+  }
 
   function validateAgreement(checked) {
     return '';
+  }
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports.validateAgreement = validateAgreement;
   }
 
   function validateForm(data) {
